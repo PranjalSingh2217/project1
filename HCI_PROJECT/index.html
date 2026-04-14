@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Coordination Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for simple icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <div class="cursor-glow"></div>
+    <div class="app-container">
+        <!-- Navigation Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <ion-icon name="warning-outline"></ion-icon>
+                <span>SafeConnect</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="active" data-target="citizen" onclick="switchTab('citizen')">
+                    <ion-icon name="home-outline"></ion-icon> Citizen
+                </li>
+                <li data-target="volunteer" onclick="switchTab('volunteer')">
+                    <ion-icon name="people-outline"></ion-icon> Volunteer
+                </li>
+                <li data-target="authority" onclick="switchTab('authority')">
+                    <ion-icon name="shield-checkmark-outline"></ion-icon> Authority
+                </li>
+            </ul>
+
+            <div class="bottom-nav">
+                <p>Emergency Contact: <br><strong><ion-icon name="call-outline"></ion-icon> 112</strong></p>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Citizen Dashboard -->
+            <section id="citizen" class="view-section active">
+                <header class="view-header">
+                    <h1>Citizen Dashboard</h1>
+                    <p>Real-time emergency alerts and local resources.</p>
+                </header>
+
+                <div class="dashboard-grid">
+                    <!-- Emergency Alerts -->
+                    <div class="card alerts-card">
+                        <div class="card-header">
+                            <h2><ion-icon name="alert-circle-outline"></ion-icon> Active Alerts</h2>
+                        </div>
+                        <ul class="alert-list" id="citizen-alerts">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="card quick-actions">
+                        <div class="card-header">
+                            <h2><ion-icon name="flash-outline"></ion-icon> Quick Access</h2>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary quick-btn" onclick="switchQuickAccess(this, 'System: Scanning for nearest Hospitals...')">
+                                <ion-icon name="medkit-outline"></ion-icon> Hospitals
+                            </button>
+                            <button class="btn btn-secondary quick-btn" onclick="switchQuickAccess(this, 'System: Locating Safe Shelters & Capacity...')">
+                                <ion-icon name="home-outline"></ion-icon> Shelters
+                            </button>
+                            <button class="btn btn-secondary quick-btn" onclick="switchQuickAccess(this, 'System: Connecting with Fire Department HQ...')">
+                                <ion-icon name="flame-outline"></ion-icon> Fire Stations
+                            </button>
+                            <button class="btn btn-secondary quick-btn" onclick="switchQuickAccess(this, 'System: Contacting Local Police Hub...')">
+                                <ion-icon name="shield-outline"></ion-icon> Police Hubs
+                            </button>
+                            <button class="btn btn-secondary quick-btn" onclick="switchQuickAccess(this, 'System: Calculating safest Evacuation Routes...')">
+                                <ion-icon name="git-network-outline"></ion-icon> Evac Routes
+                            </button>
+                        </div>
+                        <div class="contact-info mt-2">
+                           <p><strong>Local Helpline:</strong> 1070</p>
+                           <p><strong>Ambulance:</strong> 108</p>
+                        </div>
+                    </div>
+
+                    <!-- Map Integration Mock -->
+                    <div class="card map-card full-width">
+                        <div class="card-header">
+                            <h2><ion-icon name="map-outline"></ion-icon> Resource Map</h2>
+                        </div>
+                        <div class="map-mock">
+                            <div class="map-legend">
+                                <div class="legend-item"><ion-icon name="location" style="color: var(--accent-primary);"></ion-icon> You</div>
+                                <div class="legend-item"><ion-icon name="medkit" style="color: var(--danger);"></ion-icon> Hospital</div>
+                                <div class="legend-item"><ion-icon name="home" style="color: var(--success);"></ion-icon> Shelter</div>
+                                <div class="legend-item"><ion-icon name="flame" style="color: #ff5500;"></ion-icon> Fire Dept</div>
+                                <div class="legend-item"><ion-icon name="warning" style="color: var(--warning);"></ion-icon> Hazard</div>
+                            </div>
+                            <div class="map-overlay">
+                                <!-- You -->
+                                <ion-icon name="location" class="pin me" style="top: 50%; left: 50%;" data-info="<div style='color:var(--accent-primary)'><b>User Location</b><br>Signal: Strong</div>"></ion-icon>
+                                <!-- Hospitals -->
+                                <ion-icon name="medkit" class="pin map-hospital" style="top: 30%; left: 60%;" data-info="<div style='color:var(--danger)'><b>Central Hospital</b></div>Distance: 2.1 km<br>Beds: 12 Available<br>ETA: 6 Mins" onclick="showNeonNotification('ETA: 6 Mins - Routing to Medical Deck')"></ion-icon>
+                                <ion-icon name="medkit" class="pin map-hospital" style="top: 75%; left: 20%;" data-info="<div style='color:var(--danger)'><b>District Clinic</b></div>Distance: 4.5 km<br>Beds: FULL<br>ETA: 12 Mins" onclick="showNeonNotification('ETA: 12 Mins - Ambulances En Route')"></ion-icon>
+                                <ion-icon name="medkit" class="pin map-hospital" style="top: 15%; left: 85%;" data-info="<div style='color:var(--danger)'><b>City Trauma Center</b></div>Distance: 1.2 km<br>Beds: 45 Available<br>ETA: 4 Mins" onclick="showNeonNotification('ETA: 4 Mins - Alerting Trauma Setup')"></ion-icon>
+                                <!-- Shelters -->
+                                <ion-icon name="home" class="pin map-shelter" style="top: 60%; left: 30%;" data-info="<div style='color:var(--success)'><b>Shelter Alpha</b></div>Distance: 3.4 km<br>Capacity: 75%<br>Food: Available" onclick="showNeonNotification('ETA: 10 Mins - Safe Zone Navigation Started')"></ion-icon>
+                                <ion-icon name="home" class="pin map-shelter" style="top: 25%; left: 40%;" data-info="<div style='color:var(--success)'><b>Shelter Beta</b></div>Distance: 8.6 km<br>Capacity: 100% (FULL)<br>Routing closed" onclick="showNeonNotification('Capacity Reached! Rerouting...')"></ion-icon>
+                                <ion-icon name="home" class="pin map-shelter" style="top: 65%; left: 75%;" data-info="<div style='color:var(--success)'><b>Community Hall</b></div>Distance: 5.0 km<br>Capacity: 30%<br>Water: Low" onclick="showNeonNotification('ETA: 15 Mins - Safe Zone Navigation Started')"></ion-icon>
+                                <!-- Fire Departments -->
+                                <ion-icon name="flame" class="pin map-fire" style="top: 45%; left: 80%;" data-info="<div style='color:#ff5500'><b>Fire Dept Station 11</b></div>Units: 3 Available<br>Status: Dispatched" onclick="showNeonNotification('System: Relaying distress to Fire Comm...')"></ion-icon>
+                                <ion-icon name="flame" class="pin map-fire" style="top: 85%; left: 55%;" data-info="<div style='color:#ff5500'><b>Fire Dept Sector 4</b></div>Units: 1 Available<br>ETA: 9 Mins" onclick="showNeonNotification('System: Dispatching Rescue Support Squad')"></ion-icon>
+                                <!-- Hazards -->
+                                <ion-icon name="warning" class="pin map-hazard" style="top: 35%; left: 15%;" data-info="<div style='color:var(--warning)'><b>Hazard Zone A</b></div>Type: Toxic Spill<br>Radius: 500m<br>Status: ACTIVE" onclick="showNeonNotification('WARNING: Avoid Area - Toxic Hazard Detected!')"></ion-icon>
+                            </div>
+                            <p class="map-caption">GPS Map tracking nearest available resources.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Volunteer Dashboard -->
+            <section id="volunteer" class="view-section hidden">
+                <header class="view-header">
+                    <h1>Volunteer Dashboard</h1>
+                    <p>Join local groups and assist communities in need.</p>
+                </header>
+
+                <div class="dashboard-grid">
+                    <div class="card profile-card">
+                        <div class="card-header">
+                            <h2><ion-icon name="person-circle-outline"></ion-icon> Your Profile</h2>
+                        </div>
+                        <div class="profile-info">
+                            <p><strong>Status:</strong> <span class="badge verified">Verified</span></p>
+                            <p><strong>Location:</strong> Mumbai North</p>
+                            <p><strong>Hours Volunteered:</strong> 24h</p>
+                        </div>
+                    </div>
+
+                    <div class="card task-card">
+                        <div class="card-header">
+                            <h2><ion-icon name="clipboard-outline"></ion-icon> Local Tasks</h2>
+                        </div>
+                        <ul class="task-list">
+                            <li>
+                                <div>
+                                    <h4>Distribute Food Kits</h4>
+                                    <p>Shelter Alpha, 2km away</p>
+                                </div>
+                                <button class="btn btn-primary sm" onclick="handleAction(this, 'task')">Accept</button>
+                            </li>
+                            <li>
+                                <div>
+                                    <h4>Traffic Coordination</h4>
+                                    <p>Sector 4 Checkpoint</p>
+                                </div>
+                                <button class="btn btn-primary sm" onclick="handleAction(this, 'task')">Accept</button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card groups-card full-width">
+                        <div class="card-header">
+                            <h2><ion-icon name="people-circle-outline"></ion-icon> Volunteer Groups</h2>
+                        </div>
+                        <div class="groups-grid">
+                            <div class="group-item">
+                                <h3>Red Cross Local</h3>
+                                <p>15 Active Members</p>
+                                <button class="btn btn-secondary completed" style="border-color: var(--success); color: var(--success);">Joined</button>
+                            </div>
+                            <div class="group-item">
+                                <h3>Community First Responders</h3>
+                                <p>42 Active Members</p>
+                                <button class="btn btn-primary" onclick="handleAction(this, 'group')">Join Group</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Authority Panel -->
+            <section id="authority" class="view-section hidden">
+                <header class="view-header">
+                    <h1>Authority Panel</h1>
+                    <p>Broadcast alerts, monitor resources, and track volunteer response.</p>
+                </header>
+
+                <div class="dashboard-grid">
+                    <!-- Broadcast Alerts -->
+                    <div class="card broadcast-card full-width">
+                        <div class="card-header">
+                            <h2><ion-icon name="megaphone-outline"></ion-icon> Push Verified Alert</h2>
+                        </div>
+                        <form id="alert-form" class="broadcast-form" onsubmit="pushAlert(event)">
+                            <div class="form-group">
+                                <label for="alert-title">Alert Title</label>
+                                <input type="text" id="alert-title" required placeholder="e.g. Heavy Rainfall Warning">
+                            </div>
+                            <div class="form-group">
+                                <label for="alert-severity">Severity</label>
+                                <select id="alert-severity">
+                                    <option value="high">Critical / High</option>
+                                    <option value="medium">Warning / Medium</option>
+                                    <option value="low">Information / Low</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="alert-location">Location (Geotargeting)</label>
+                                <input type="text" id="alert-location" placeholder="All Regions" value="All Regions">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Broadcast Alert</button>
+                        </form>
+                    </div>
+
+                    <!-- Resource Monitoring -->
+                    <div class="card resources-card">
+                        <div class="card-header">
+                            <h2><ion-icon name="cube-outline"></ion-icon> Resource Monitor</h2>
+                        </div>
+                        <ul class="resource-list">
+                            <li>Shelter Alpha <span>120 / 200 Beds</span></li>
+                            <li>Shelter Beta <span class="text-danger">195 / 200 Beds</span></li>
+                            <li>City Hospital <span class="text-warning">Ambulances Dispatched</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Volunteer Status -->
+                    <div class="card volunteer-monitor">
+                        <div class="card-header">
+                            <h2><ion-icon name="eye-outline"></ion-icon> Active Volunteers</h2>
+                        </div>
+                        <div class="stats-block">
+                            <div class="stat">
+                                <h1>142</h1>
+                                <p>On Ground</p>
+                            </div>
+                            <div class="stat">
+                                <h1>15</h1>
+                                <p>Tasks Completed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
